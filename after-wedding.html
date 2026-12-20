@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>After-Wedding A4 Flipable Album | Royal Wedding Keepsake</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    body.after-page-body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #4d0d18 0%, #24040a 75%);
+      color: var(--ivory);
+      padding-bottom: 4rem;
+    }
+
+    body.edition-muslim.after-page-body {
+      background: radial-gradient(circle at top, #0a4d3c 0%, #031d15 75%);
+    }
+
+    body.edition-christian.after-page-body {
+      background: radial-gradient(circle at top, #fffdf9 0%, #efe6d5 75%);
+      color: var(--ink-dark);
+    }
+
+    body.edition-christian .after-page-topbar {
+      border-bottom-color: rgba(184, 138, 68, 0.35);
+    }
+
+    body.edition-christian .after-page-brand,
+    body.edition-christian .a4-header h1 {
+      color: #8a6423;
+    }
+
+    body.edition-christian .a4-header p,
+    body.edition-christian .flipbook-swipe-hint,
+    body.edition-christian .after-page-status {
+      color: #5c4e3c;
+    }
+
+    body.edition-christian .after-admin-pill,
+    body.edition-christian .after-lock-pill {
+      color: #6b4c14;
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(184, 138, 68, 0.55);
+    }
+
+    body.edition-christian .a4-pill-btn {
+      color: #6b4c14;
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(184, 138, 68, 0.55);
+    }
+
+    body.edition-christian .a4-pill-btn.active {
+      background: linear-gradient(135deg, #d4af37, #b88a44);
+      color: #ffffff;
+    }
+
+    body.edition-christian .a4-notebook-book {
+      background: #ffffff;
+      border-color: #c99e46;
+      outline-color: #e6cb89;
+    }
+
+    .after-page-topbar {
+      width: min(1280px, 94vw);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid rgba(229, 193, 123, 0.28);
+      margin-bottom: 2rem;
+    }
+
+    body.edition-muslim .after-page-topbar {
+      border-bottom-color: rgba(214, 222, 232, 0.28);
+    }
+
+    .after-page-brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-light);
+    }
+
+    .after-page-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .a4-container {
+      width: min(1280px, 95vw);
+      margin-inline: auto;
+    }
+
+    .a4-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .a4-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      color: var(--gold-light);
+      margin: 0.35rem 0 0.5rem;
+    }
+
+    .a4-header p {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: rgba(250, 244, 232, 0.84);
+    }
+
+    /* Big A4 Double-Page Notebook Spread */
+    .a4-notebook-scene {
+      perspective: 2600px;
+      width: 100%;
+    }
+
+    .a4-notebook-book {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      width: 100%;
+      height: 740px;
+      background: #fdf8ee;
+      border: 6px solid var(--maroon-royal);
+      outline: 2px solid var(--gold-champagne);
+      border-radius: 18px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.62);
+      color: var(--ink-dark);
+      transform-style: preserve-3d;
+      overflow: hidden;
+    }
+
+    body.edition-muslim .a4-notebook-book {
+      background: #f5faf7;
+      border-color: #073b2c;
+      outline-color: #cbd5e1;
+    }
+
+    .a4-page {
+      position: relative;
+      height: 100%;
+      min-height: 0;
+      padding: clamp(1.5rem, 2.8vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .a4-page-left {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 0.9rem;
+      background:
+        repeating-linear-gradient(180deg, transparent 0 34px, rgba(184, 138, 68, 0.11) 34px 35px),
+        linear-gradient(90deg, #fffdf8 86%, #eadec5 100%);
+      border-right: 1px solid rgba(184, 138, 68, 0.25);
+    }
+
+    body.edition-muslim .a4-page-left {
+      background:
+        repeating-linear-gradient(180deg, transparent 0 34px, rgba(100, 116, 139, 0.12) 34px 35px),
+        linear-gradient(90deg, #ffffff 86%, #e2ece7 100%);
+      border-right-color: rgba(148, 163, 184, 0.32);
+    }
+
+    .a4-page-right {
+      background: linear-gradient(270deg, #fffdf8 88%, #eadec5 100%);
+      justify-content: center;
+      align-items: center;
+    }
+
+    body.edition-muslim .a4-page-right {
+      background: linear-gradient(270deg, #ffffff 88%, #e2ece7 100%);
+    }
+
+    .a4-spine {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 47.2%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(35, 6, 11, 0.2), rgba(255, 255, 255, 0.28), rgba(35, 6, 11, 0.2));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .a4-media-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(184, 138, 68, 0.55);
+      background: #140306;
+      box-shadow: 0 18px 42px rgba(32, 12, 15, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.edition-muslim .a4-media-frame {
+      border-color: rgba(148, 163, 184, 0.65);
+      background: #021811;
+    }
+
+    .a4-media-frame img,
+    .a4-media-frame video,
+    .a4-media-frame iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+    }
+
+    .a4-media-frame img {
+      cursor: zoom-in;
+    }
+
+    /* Comments Inside the A4 Notebook Left Page */
+    .a4-comments-box {
+      padding-top: 0.9rem;
+      border-top: 1.5px dashed rgba(184, 138, 68, 0.42);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .a4-comments-box h4 {
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      color: var(--maroon-royal);
+      margin-bottom: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .a4-comments-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: grid;
+      align-content: start;
+      gap: 0.55rem;
+      margin-bottom: 0.85rem;
+      padding-right: 0.25rem;
+    }
+
+    .a4-comment-item {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(184, 138, 68, 0.3);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .a4-comment-item strong {
+      color: var(--maroon-royal);
+      font-weight: 700;
+    }
+
+    .a4-comment-item small {
+      color: var(--ink-muted);
+      margin-left: 0.4rem;
+      font-size: 0.74rem;
+    }
+
+    .a4-comment-item p {
+      margin: 0.2rem 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink-dark);
+    }
+
+    .a4-comment-form {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr auto;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .a4-comment-form input {
+      width: 100%;
+      padding: 0.58rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 138, 68, 0.45);
+      background: #fff;
+      color: var(--ink-dark);
+      font-size: 0.84rem;
+    }
+
+    .a4-comment-submit {
+      padding: 0.6rem 1.05rem;
+      border-radius: 10px;
+      background: var(--maroon-royal);
+      color: var(--gold-light);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .a4-page-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.35rem;
+    }
+
+    .a4-pill-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.06);
+      transition: all 0.25s ease;
+    }
+
+    .a4-pill-btn.active,
+    .a4-pill-btn:hover {
+      background: var(--gold-champagne);
+      color: var(--maroon-deep);
+    }
+
+    @media (max-width: 960px) {
+      .after-page-topbar {
+        margin-bottom: 1.25rem;
+      }
+
+      .a4-header {
+        margin-bottom: 1.25rem;
+      }
+
+      .a4-notebook-book {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 340px minmax(0, 1fr);
+        height: 780px;
+        border-width: 2px;
+        outline-width: 1px;
+        border-radius: 20px;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+      }
+
+      .a4-page {
+        padding: 1rem;
+      }
+
+      .a4-page-left {
+        background: var(--ivory-card);
+        border-right: none;
+        gap: 0.65rem;
+      }
+
+      body.edition-muslim .a4-page-left {
+        background: #ffffff;
+        border-right: none;
+      }
+
+      .a4-page-right {
+        order: -1;
+        background: var(--ivory-warm);
+        padding: 0.85rem;
+      }
+
+      body.edition-muslim .a4-page-right {
+        background: #ebf3ef;
+      }
+
+      .a4-media-frame {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        aspect-ratio: auto;
+        border-radius: 14px;
+      }
+
+      .a4-spine,
+      .flipbook-leaf {
+        display: none;
+      }
+
+      .flipbook-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.65rem;
+      }
+
+      .flipbook-controls .album-nav-btn {
+        width: 100%;
+        padding: 0.6rem 0.5rem;
+      }
+
+      .a4-comments-box {
+        padding-top: 0.7rem;
+      }
+
+      .a4-comments-list {
+        flex: 1;
+        min-height: 0;
+        max-height: none;
+      }
+
+      .a4-comment-form {
+        grid-template-columns: 1fr 1.2fr;
+      }
+
+      .a4-comment-submit {
+        grid-column: 1 / -1;
+        width: 100%;
+        padding: 0.72rem 1rem;
+      }
+
+      .a4-page-pills {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+        scrollbar-width: thin;
+      }
+
+      .a4-pill-btn {
+        flex-shrink: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .a4-notebook-book {
+        height: 690px;
+        grid-template-rows: 230px minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body class="after-page-body">
+  <header class="after-page-topbar">
+    <div class="after-page-brand" id="afterPageBrand">Shaurya &amp; Meera &bull; After-Wedding A4 Album</div>
+    <div class="after-page-actions">
+      <div class="nav-edition-switch" role="group" aria-label="Switch Theme">
+        <button type="button" class="nav-ed-btn active" data-edition="hindu">Vivah</button>
+        <button type="button" class="nav-ed-btn" data-edition="muslim">Nikah</button>
+        <button type="button" class="nav-ed-btn" data-edition="christian">White</button>
+      </div>
+      <a href="index.html" class="royal-btn royal-btn-outline">&larr; Invitation</a>
+      <a href="admin.html" class="royal-btn royal-btn-sm">Admin Portal</a>
+    </div>
+  </header>
+
+  <main class="a4-container">
+    <header class="a4-header">
+      <p class="section-eyebrow">Private Keepsake Notebook</p>
+      <h1>After-Wedding A4 Flipable Album</h1>
+      <p>Flip through cherished wedding photographs, videos, and family comments.</p>
+    </header>
+
+    <!-- Admin Access Gate -->
+    <section id="afterAlbumGate" class="after-gate-card">
+      <div class="gate-lock-crest" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <rect x="14" y="28" width="36" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M22 28 V20 A10 10 0 0 1 42 20 V28" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <circle cx="32" cy="40" r="3.5" fill="currentColor"/>
+          <path d="M32 43.5 V48" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Get Access From Wedding Admin</h3>
+      <p class="gate-desc">This large A4 flipable photo &amp; video notebook is private. Please ask the wedding admin for an access code to view the memories and leave comments.</p>
+
+      <form id="afterAlbumUnlockForm" class="gate-form" novalidate>
+        <label for="afterAlbumCodeInput" class="sr-only">Guest Access Code</label>
+        <input type="text" id="afterAlbumCodeInput" placeholder="Enter Access Code" autocomplete="off" required>
+        <button type="submit" class="royal-btn royal-btn-gold">
+          <span class="btn-shimmer"></span>
+          <span>Unlock A4 Album</span>
+        </button>
+      </form>
+      <p class="gate-error" id="afterAlbumError" role="alert"></p>
+
+      <div class="gate-admin-row">
+        <span>Are you the wedding admin?</span>
+        <a href="admin.html" class="gate-admin-link">Open Admin Page &rarr;</a>
+      </div>
+    </section>
+
+    <!-- Unlocked A4 Size Notebook Flipable Album -->
+    <section id="afterAlbumBookWrap" class="after-book-wrap" hidden>
+      <div class="after-book-toolbar" style="max-width: none;">
+        <span class="after-page-status" id="afterBookStatus">Page 01 / 06</span>
+        <div class="after-toolbar-actions">
+          <a href="admin.html" class="after-admin-pill">Admin Add Photo / Video &rarr;</a>
+          <button type="button" id="lockAfterAlbumBtn" class="after-lock-pill">Lock Album</button>
+        </div>
+      </div>
+
+      <div class="a4-notebook-scene">
+        <div class="a4-notebook-book" id="flipbookBook">
+          <!-- Left A4 Page: Details, Comments & Flip Controls -->
+          <div class="a4-page a4-page-left">
+            <div>
+              <span class="flipbook-tag" id="fbTag">Page 01</span>
+              <h3 id="fbTitle" style="font-family: var(--font-display); font-size: clamp(1.45rem, 2.5vw, 2rem); color: var(--maroon-royal); margin-bottom: 0.65rem;"></h3>
+              <p id="fbCaption" style="font-family: var(--font-serif); font-size: 1.2rem; color: var(--ink-muted); margin-bottom: 0.65rem;"></p>
+              <div class="flipbook-meta-date" id="fbDate" style="margin-bottom: 1rem;"></div>
+
+              <div class="flipbook-controls">
+                <button type="button" id="fbPrevBtn" class="album-nav-btn">&#10094; Flip Back</button>
+                <button type="button" id="fbNextBtn" class="album-nav-btn">Flip Next &#10095;</button>
+              </div>
+            </div>
+
+            <!-- Per-Page Guest Comments -->
+            <div class="a4-comments-box">
+              <h4>Guest Comments on This Page</h4>
+              <div class="a4-comments-list" id="fbCommentsList" aria-live="polite"></div>
+              <form id="fbCommentForm" class="a4-comment-form" novalidate>
+                <input type="text" id="fbCommentAuthor" placeholder="Your Name *" required>
+                <input type="text" id="fbCommentText" placeholder="Write a comment or memory... *" required>
+                <button type="submit" class="a4-comment-submit">Comment</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Center Stitched Notebook Spine -->
+          <div class="a4-spine" aria-hidden="true"></div>
+
+          <!-- Right A4 Page: Large Photo or Video -->
+          <div class="a4-page a4-page-right">
+            <div class="a4-media-frame" id="fbMediaWrap"></div>
+          </div>
+
+          <!-- 3D Page Flip Leaf -->
+          <div class="flipbook-leaf" id="flipbookLeaf" aria-hidden="true">
+            <div class="leaf-face leaf-front"></div>
+            <div class="leaf-face leaf-back"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="a4-page-pills" id="fbPagePills" aria-label="Album pages"></div>
+      <p class="flipbook-swipe-hint">Use Flip Next / Back, Left &amp; Right arrow keys, or swipe across the notebook to flip pages.</p>
+    </section>
+  </main>
+
+  <!-- Photo Zoom Lightbox -->
+  <div id="a4Lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged album photo" hidden>
+    <button type="button" class="lightbox-close" id="a4LbClose" aria-label="Close photo">&times;</button>
+    <figure class="lightbox-figure">
+      <img id="a4LbImg" src="" alt="">
+      <figcaption id="a4LbCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="js/album-store.js"></script>
+  <script src="js/after-wedding.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal | Shaurya &amp; Meera After-Wedding Vault</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    body.admin-body {
+      background: radial-gradient(circle at top, #4d0d18 0%, #24040a 75%);
+      color: var(--ivory);
+      min-height: 100vh;
+      padding-bottom: 4rem;
+    }
+
+    .admin-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.35rem 0;
+      border-bottom: 1px solid rgba(229, 193, 123, 0.25);
+      margin-bottom: 2.5rem;
+    }
+
+    .admin-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+    }
+
+    .admin-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .admin-login-box {
+      max-width: 480px;
+      margin: 4rem auto;
+      padding: 2.4rem;
+      border-radius: 24px;
+      background: rgba(34, 5, 10, 0.85);
+      border: 1.5px solid rgba(229, 193, 123, 0.45);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .admin-login-box h1 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .admin-hint {
+      font-size: 0.84rem;
+      color: rgba(250, 244, 232, 0.72);
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-hint code {
+      color: var(--gold-champagne);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-panel {
+      background: rgba(34, 5, 10, 0.78);
+      border: 1.5px solid rgba(229, 193, 123, 0.38);
+      border-radius: 22px;
+      padding: 1.85rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .admin-panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: var(--gold-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .admin-panel-sub {
+      font-size: 0.88rem;
+      color: rgba(250, 244, 232, 0.72);
+      margin-bottom: 1.4rem;
+    }
+
+    .admin-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 1.4rem;
+    }
+
+    .admin-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      background: rgba(255, 253, 248, 0.06);
+      border: 1px solid rgba(229, 193, 123, 0.25);
+    }
+
+    .admin-thumb {
+      width: 66px;
+      height: 50px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      background: #1b0408;
+      flex-shrink: 0;
+    }
+
+    .admin-item-info {
+      flex: 1 1 180px;
+    }
+
+    .admin-item-info strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+    }
+
+    .admin-item-info span {
+      font-size: 0.78rem;
+      color: rgba(250, 244, 232, 0.72);
+    }
+
+    .admin-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .mini-btn {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-btn:hover {
+      background: rgba(229, 193, 123, 0.18);
+    }
+
+    .mini-btn.danger {
+      border-color: rgba(255, 130, 130, 0.45);
+      color: #ffb4b4;
+    }
+
+    .admin-status-msg {
+      min-height: 1.2em;
+      margin-top: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--gold-champagne);
+    }
+
+    .admin-full-span {
+      grid-column: 1 / -1;
+    }
+
+    /* Muslim Emerald & Sterling Silver Theme Support for Admin Page */
+    body.edition-muslim.admin-body {
+      background: radial-gradient(circle at top, #0a4d3c 0%, #031d15 75%);
+      color: var(--ivory);
+    }
+
+    body.edition-muslim .admin-topbar {
+      border-bottom-color: rgba(214, 222, 232, 0.25);
+    }
+
+    body.edition-muslim .admin-login-box,
+    body.edition-muslim .admin-panel {
+      background: rgba(3, 29, 21, 0.84);
+      border-color: rgba(214, 222, 232, 0.42);
+    }
+
+    body.edition-muslim .admin-item-row {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(214, 222, 232, 0.25);
+    }
+
+    body.edition-muslim .admin-thumb {
+      border-color: rgba(214, 222, 232, 0.45);
+      background: #021811;
+    }
+
+    body.edition-muslim .mini-btn {
+      border-color: rgba(214, 222, 232, 0.45);
+    }
+
+    /* White & Gold Christian Wedding Theme Support for Admin Page */
+    body.edition-christian.admin-body {
+      background: radial-gradient(circle at top, #fffdf9 0%, #efe6d5 75%);
+      color: var(--ink-dark);
+    }
+
+    body.edition-christian .admin-topbar {
+      border-bottom-color: rgba(184, 138, 68, 0.35);
+    }
+
+    body.edition-christian .admin-brand,
+    body.edition-christian .admin-login-box h1,
+    body.edition-christian .admin-panel h2,
+    body.edition-christian .admin-item-info strong {
+      color: #8a6423;
+    }
+
+    body.edition-christian .admin-hint,
+    body.edition-christian .admin-panel-sub,
+    body.edition-christian .admin-item-info span {
+      color: #5c4e3c;
+    }
+
+    body.edition-christian .admin-login-box,
+    body.edition-christian .admin-panel {
+      background: rgba(255, 253, 248, 0.94);
+      border-color: rgba(184, 138, 68, 0.5);
+      box-shadow: 0 20px 50px rgba(140, 99, 37, 0.14);
+    }
+
+    body.edition-christian .admin-item-row {
+      background: #faf4e8;
+      border-color: rgba(184, 138, 68, 0.35);
+    }
+
+    body.edition-christian .mini-btn {
+      color: #6b4c14;
+      background: #ffffff;
+      border-color: rgba(184, 138, 68, 0.55);
+    }
+
+    body.edition-christian .admin-panel input,
+    body.edition-christian .admin-panel select,
+    body.edition-christian .admin-panel textarea,
+    body.edition-christian .admin-login-box input {
+      background: #ffffff;
+      color: #2d2418;
+      border-color: rgba(184, 138, 68, 0.5);
+    }
+  </style>
+</head>
+<body class="admin-body">
+  <div class="container">
+    <header class="admin-topbar">
+      <div class="admin-brand" id="adminBrandTitle">Shaurya &amp; Meera &bull; Admin Portal</div>
+      <div class="admin-top-actions">
+        <div class="nav-edition-switch" role="group" aria-label="Switch Admin Theme">
+          <button type="button" class="nav-ed-btn active" data-edition="hindu">Vivah</button>
+          <button type="button" class="nav-ed-btn" data-edition="muslim">Nikah</button>
+          <button type="button" class="nav-ed-btn" data-edition="christian">White</button>
+        </div>
+        <a href="after-wedding.html" class="royal-btn royal-btn-sm">Open A4 Album &rarr;</a>
+        <a href="index.html" class="royal-btn royal-btn-outline">View Wedding Site &rarr;</a>
+        <button type="button" id="adminLogoutBtn" class="royal-btn royal-btn-sm" hidden>Sign Out</button>
+      </div>
+    </header>
+
+    <!-- Admin Authentication Gate -->
+    <section id="adminLoginGate" class="admin-login-box">
+      <h1>Admin Access Only</h1>
+      <p class="admin-hint">
+        Enter your private administrator passcode to manage wedding dates, guest access passes, and post-wedding photos &amp; videos.
+      </p>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-field">
+          <label for="adminPassInput">Admin Passcode</label>
+          <input type="password" id="adminPassInput" placeholder="Enter admin passcode" autocomplete="current-password" required>
+          <span class="field-error" id="adminLoginError" role="alert"></span>
+        </div>
+        <button type="submit" class="royal-btn royal-btn-gold full-btn">
+          <span class="btn-shimmer"></span>
+          <span>Enter Admin Portal</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <main id="adminDashboard" class="admin-grid" hidden>
+      <!-- Panel 0: Wedding Date & Hero Countdown Settings -->
+      <section class="admin-panel admin-full-span">
+        <h2>Wedding Date &amp; Hero Countdown Control</h2>
+        <p class="admin-panel-sub">Set or update the official wedding date and ceremony time. Changes sync live to the Hero countdown timer and invitation dates.</p>
+
+        <form id="adminDateForm" class="form-grid" novalidate>
+          <div class="form-field">
+            <label for="adminWeddingDateInput">Wedding Date *</label>
+            <input type="date" id="adminWeddingDateInput" required>
+          </div>
+
+          <div class="form-field">
+            <label for="adminWeddingTimeInput">Ceremony Start Time *</label>
+            <input type="time" id="adminWeddingTimeInput" required>
+          </div>
+
+          <div class="form-field full-width" style="grid-column: 1 / -1;">
+            <p class="admin-panel-sub" id="adminDateCurrentPreview" style="margin-bottom: 0.75rem;"></p>
+            <button type="submit" class="royal-btn royal-btn-gold">
+              <span class="btn-shimmer"></span>
+              <span>Save Wedding Date &amp; Update Countdown</span>
+            </button>
+            <p class="admin-status-msg" id="dateStatusMsg" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel 1: Add Photos & Videos -->
+      <section class="admin-panel">
+        <h2>Add After-Wedding Photo / Video</h2>
+        <p class="admin-panel-sub">Only items added here appear inside the flippable After-Wedding Album.</p>
+
+        <form id="adminMediaForm" novalidate>
+          <div class="form-field">
+            <label for="mediaTypeSelect">Media Type</label>
+            <select id="mediaTypeSelect">
+              <option value="photo">Photo</option>
+              <option value="video">Video (YouTube / Vimeo / MP4)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="mediaTitleInput">Spread Title *</label>
+            <input type="text" id="mediaTitleInput" placeholder="e.g., Reception First Dance" required>
+          </div>
+
+          <div class="form-field">
+            <label for="mediaTagInput">Chapter / Date Label</label>
+            <input type="text" id="mediaTagInput" placeholder="e.g., Chapter IV • Reception">
+          </div>
+
+          <div class="form-field">
+            <label for="mediaUrlInput">Photo or Video URL</label>
+            <input type="url" id="mediaUrlInput" placeholder="Paste image, YouTube, or MP4 URL...">
+          </div>
+
+          <div class="form-field">
+            <label for="mediaFileInput">Or Upload File From Device</label>
+            <input type="file" id="mediaFileInput" accept="image/*,video/mp4,video/webm">
+          </div>
+
+          <div class="form-field">
+            <label for="mediaCaptionInput">Story Caption</label>
+            <textarea id="mediaCaptionInput" rows="2" placeholder="Write a warm memory for this album page..."></textarea>
+          </div>
+
+          <button type="submit" class="royal-btn royal-btn-gold full-btn">
+            <span class="btn-shimmer"></span>
+            <span>Add to Flippable Album</span>
+          </button>
+          <p class="admin-status-msg" id="mediaStatusMsg" role="status"></p>
+        </form>
+
+        <div class="admin-list" id="adminMediaList"></div>
+      </section>
+
+      <!-- Panel 2: Grant & Manage Guest Access Codes -->
+      <section class="admin-panel">
+        <h2>Guest Access Passes</h2>
+        <p class="admin-panel-sub">Create or revoke access codes that guests enter to unlock the After-Wedding Album.</p>
+
+        <form id="adminCodeForm" novalidate>
+          <div class="form-field">
+            <label for="newCodeInput">New Access Code *</label>
+            <input type="text" id="newCodeInput" placeholder="e.g., RATHORE-VIP" required>
+          </div>
+          <div class="form-field">
+            <label for="newCodeLabelInput">Guest Group Label</label>
+            <input type="text" id="newCodeLabelInput" placeholder="e.g., Bride & Groom Close Family">
+          </div>
+          <button type="submit" class="royal-btn royal-btn-gold full-btn">
+            <span class="btn-shimmer"></span>
+            <span>Grant New Access Code</span>
+          </button>
+          <p class="admin-status-msg" id="codeStatusMsg" role="status"></p>
+        </form>
+
+        <div class="admin-list" id="adminCodeList"></div>
+
+        <hr style="border-color: rgba(229,193,123,0.2); margin: 1.75rem 0;">
+
+        <h2>Change Admin Passcode</h2>
+        <form id="adminPassChangeForm" novalidate>
+          <div class="form-field">
+            <label for="newAdminPassInput">New Admin Passcode (min 6 chars)</label>
+            <input type="password" id="newAdminPassInput" placeholder="Enter new passcode" autocomplete="new-password" required>
+          </div>
+          <button type="submit" class="royal-btn royal-btn-outline full-btn">Update Passcode</button>
+          <p class="admin-status-msg" id="passStatusMsg" role="status"></p>
+        </form>
+      </section>
+
+      <!-- Panel 3: Guest Blessings & Wishes Overview -->
+      <section class="admin-panel admin-full-span">
+        <h2>Guest Blessings &amp; Wishes Received</h2>
+        <p class="admin-panel-sub">Messages saved from the "Please Be There &amp; Give Your Blessings" and Wedding Wishes forms.</p>
+        <div class="admin-list" id="adminGuestEntries"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/album-store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
